@@ -1,0 +1,90 @@
+[
+  {
+    "id": "subj_demo_algo",
+    "name": "Algorithms 101",
+    "code": "CS-201",
+    "assignments": [
+      {
+        "id": "asgn_demo_1",
+        "title": "Assignment 1: Complexity & Sorting",
+        "items": [
+          {
+            "id": "qa_demo_1",
+            "type": "qa",
+            "question": "Explain the difference between Big-O, Big-Omega, and Big-Theta notation.",
+            "answer": "* Definition: Asymptotic notations describe how an algorithm's runtime or memory grows as input size `n` approaches infinity.\n* Core Bounds:\n  * **Big-O (`O`)**: Upper bound (worst-case growth).\n  * **Big-Omega (`\u03a9`)**: Lower bound (best-case growth).\n  * **Big-Theta (`\u0398`)**: Tight bound (when upper and lower bounds match).\n| Algorithm | Best | Average | Worst |\n|---|---|---|---|\n| Merge Sort | $O(n \\log n)$ | $O(n \\log n)$ | $O(n \\log n)$ |\n| Quick Sort | $O(n \\log n)$ | $O(n \\log n)$ | $O(n^2)$ |",
+            "figures": [],
+            "neededFigures": []
+          },
+          {
+            "id": "qa_demo_2",
+            "type": "qa",
+            "question": "Write a binary search function in Python.",
+            "answer": "* Definition: Binary search finds a target value inside a **sorted** array in $O(\\log n)$ time by halving the search interval each step.\n```python\ndef binary_search(arr, target):\n    lo, hi = 0, len(arr) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if arr[mid] == target:\n            return mid\n        elif arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return -1\n```",
+            "figures": [],
+            "neededFigures": []
+          }
+        ]
+      }
+    ],
+    "imps": [
+      {
+        "id": "imp_demo_1",
+        "type": "qa",
+        "chapter": "Unit 1",
+        "question": "Visualize the divide-and-conquer flow of Merge Sort.",
+        "answer": "* Merge Sort splits the array recursively until each subarray has size 1, then merges sorted halves back together:\n```mermaid\nflowchart TD\n  A[Unsorted Array] --> B[Left Half]\n  A --> C[Right Half]\n  B --> D[Sorted Left]\n  C --> E[Sorted Right]\n  D --> F[Merged Sorted Array]\n  E --> F\n```",
+        "figures": [],
+        "neededFigures": []
+      }
+    ],
+    "mcqSets": [
+      {
+        "id": "mcqset_demo_1",
+        "name": "Quick Quiz",
+        "note": "Sample 1-mark practice questions",
+        "mcqs": [
+          {
+            "id": "mcq_demo_1",
+            "type": "mcq",
+            "chapter": "Unit 1",
+            "question": "What is the time complexity of binary search on a sorted array of size n?",
+            "options": [
+              "O(1)",
+              "O(log n)",
+              "O(n)",
+              "O(n log n)"
+            ],
+            "correctIndex": 1,
+            "explanation": "Binary search halves the remaining search space after each comparison, taking at most log2(n) steps."
+          },
+          {
+            "id": "mcq_demo_2",
+            "type": "mcq",
+            "chapter": "Unit 1",
+            "question": "Which sorting algorithm guarantees O(n log n) worst-case time complexity?",
+            "options": [
+              "Bubble Sort",
+              "Insertion Sort",
+              "Quick Sort",
+              "Merge Sort"
+            ],
+            "correctIndex": 3,
+            "explanation": "Merge Sort always divides the input in half and merges in linear time, guaranteeing O(n log n) in all cases."
+          },
+          {
+            "id": "blank_demo_1",
+            "type": "blank",
+            "chapter": "Unit 1",
+            "question": "A hash table provides __________ average-case lookup time.",
+            "acceptedAnswers": [
+              "O(1)",
+              "constant"
+            ],
+            "explanation": "With a good hash function and low load factor, hash table lookups take constant O(1) time on average."
+          }
+        ]
+      }
+    ]
+  }
+]
