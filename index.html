@@ -80,7 +80,7 @@
           </svg>
         </span>
         <input type="text" id="global-search" class="search-input" placeholder="Search subjects, assignments, Q&amp;As, IMPs, 1 Mark..." autocomplete="off">
-        <button type="button" id="search-clear-btn" class="search-clear-btn hidden" title="Clear search">×</button>
+        <button type="button" id="search-clear-btn" class="search-clear-btn hidden" title="Clear search" aria-label="Clear search">×</button>
       </div>
 
       <div class="nav-actions">
@@ -91,7 +91,7 @@
         <button type="button" id="btn-download-zip" class="btn btn-deploy admin-only" title="Export data.json + images/ folder as a .zip ready for your repo">
           Export .zip
         </button>
-        <button type="button" id="btn-theme-toggle" class="btn btn-secondary btn-icon" title="Switch Light / Dark Theme" aria-label="Switch Light / Dark Theme">
+        <button type="button" id="btn-theme-toggle" class="btn btn-secondary btn-icon" title="Switch Light / Dark Theme" aria-label="Switch to dark theme" aria-pressed="false">
           <span id="theme-icon-slot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
         </button>
       </div>
@@ -133,25 +133,25 @@
         <div class="modal-head-right">
         <button type="button" id="btn-copy-asgn-link" class="btn btn-secondary btn-sm" title="Copy direct shareable link">Copy Link</button>
         <div class="modal-head-actions">
-          <button type="button" id="btn-prev-asgn" class="btn btn-secondary btn-sm">← Prev</button>
-          <button type="button" id="btn-next-asgn" class="btn btn-secondary btn-sm" disabled="">Next →</button>
-          <button type="button" id="btn-toggle-asgn-mcq-key" class="btn btn-secondary btn-sm">MCQ Answers: Interactive</button>
-          <div class="reader-scale-group" title="Adjust Reading Font Size">
-            <button type="button" class="reader-scale-btn" data-scale="0.75">A--</button>
-            <button type="button" class="reader-scale-btn" data-scale="0.9">A-</button>
-            <button type="button" class="reader-scale-btn active" data-scale="1">A</button>
-            <button type="button" class="reader-scale-btn" data-scale="1.15">A+</button>
-            <button type="button" class="reader-scale-btn" data-scale="1.3">A++</button>
+          <button type="button" id="btn-prev-asgn" class="btn btn-secondary btn-sm" aria-label="Previous assignment (Left arrow)">← Prev</button>
+          <button type="button" id="btn-next-asgn" class="btn btn-secondary btn-sm" disabled="" aria-label="Next assignment (Right arrow)">Next →</button>
+          <button type="button" id="btn-toggle-asgn-mcq-key" class="btn btn-secondary btn-sm" aria-pressed="false">MCQ Answers: Interactive</button>
+          <div class="reader-scale-group" role="group" aria-label="Reading font size" title="Adjust Reading Font Size">
+            <button type="button" class="reader-scale-btn" data-scale="0.75" aria-pressed="false" aria-label="Font size extra small">A--</button>
+            <button type="button" class="reader-scale-btn" data-scale="0.9" aria-pressed="false" aria-label="Font size small">A-</button>
+            <button type="button" class="reader-scale-btn active" data-scale="1" aria-pressed="true" aria-label="Font size default">A</button>
+            <button type="button" class="reader-scale-btn" data-scale="1.15" aria-pressed="false" aria-label="Font size large">A+</button>
+            <button type="button" class="reader-scale-btn" data-scale="1.3" aria-pressed="false" aria-label="Font size extra large">A++</button>
           </div>
           <button type="button" class="btn btn-primary btn-sm" data-cycle-density="" title="Shrink or expand question card size">Cards: Compact</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-theme-sync="">Theme</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-theme-sync="" aria-label="Switch Light / Dark Theme" aria-pressed="false">Theme</button>
           <span id="asgn-delete-whole-slot" class="admin-only"><span class="two-step-wrap"><button type="button" class="btn-del-idle" title="Click to verify action">Delete Assignment</button></span></span>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm reader-collapse-btn" data-toggle-reader-controls="" aria-expanded="false" title="Show reader controls (fonts, theme, MCQ mode)">⌄</button>
+        <button type="button" class="btn btn-secondary btn-sm reader-collapse-btn" data-toggle-reader-controls="" aria-expanded="false" aria-label="Show reader controls" title="Show reader controls (fonts, theme, MCQ mode)">⌄</button>
         </div>
       </div>
 
-      <div id="asgn-jump-bar" class="modal-subbar"></div>
+      <nav id="asgn-jump-bar" class="modal-subbar" aria-label="Jump to question"></nav>
 
       <div id="asgn-modal-body" class="modal-body"></div>
     </div>
@@ -175,19 +175,19 @@
         <div class="modal-head-right">
         <button type="button" id="btn-copy-imp-link" class="btn btn-secondary btn-sm" title="Copy direct shareable link">Copy Link</button>
         <div class="modal-head-actions">
-          <button type="button" id="btn-toggle-imp-mcq-key" class="btn btn-secondary btn-sm hidden">MCQ Answers: Interactive</button>
-          <button type="button" id="btn-toggle-selftest" class="btn btn-secondary btn-sm">Self-Test Mode: OFF</button>
-          <div class="reader-scale-group" title="Adjust Reading Font Size">
-            <button type="button" class="reader-scale-btn" data-scale="0.75">A--</button>
-            <button type="button" class="reader-scale-btn" data-scale="0.9">A-</button>
-            <button type="button" class="reader-scale-btn active" data-scale="1">A</button>
-            <button type="button" class="reader-scale-btn" data-scale="1.15">A+</button>
-            <button type="button" class="reader-scale-btn" data-scale="1.3">A++</button>
+          <button type="button" id="btn-toggle-imp-mcq-key" class="btn btn-secondary btn-sm hidden" aria-pressed="false">MCQ Answers: Interactive</button>
+          <button type="button" id="btn-toggle-selftest" class="btn btn-secondary btn-sm" aria-pressed="false">Self-Test Mode: OFF</button>
+          <div class="reader-scale-group" role="group" aria-label="Reading font size" title="Adjust Reading Font Size">
+            <button type="button" class="reader-scale-btn" data-scale="0.75" aria-pressed="false" aria-label="Font size extra small">A--</button>
+            <button type="button" class="reader-scale-btn" data-scale="0.9" aria-pressed="false" aria-label="Font size small">A-</button>
+            <button type="button" class="reader-scale-btn active" data-scale="1" aria-pressed="true" aria-label="Font size default">A</button>
+            <button type="button" class="reader-scale-btn" data-scale="1.15" aria-pressed="false" aria-label="Font size large">A+</button>
+            <button type="button" class="reader-scale-btn" data-scale="1.3" aria-pressed="false" aria-label="Font size extra large">A++</button>
           </div>
           <button type="button" class="btn btn-primary btn-sm" data-cycle-density="" title="Shrink or expand question card size">Cards: Compact</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-theme-sync="">Theme</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-theme-sync="" aria-label="Switch Light / Dark Theme" aria-pressed="false">Theme</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm reader-collapse-btn" data-toggle-reader-controls="" aria-expanded="false" title="Show reader controls (fonts, theme, MCQ mode)">⌄</button>
+        <button type="button" class="btn btn-secondary btn-sm reader-collapse-btn" data-toggle-reader-controls="" aria-expanded="false" aria-label="Show reader controls" title="Show reader controls (fonts, theme, MCQ mode)">⌄</button>
         </div>
       </div>
 
@@ -215,21 +215,21 @@
         <div class="modal-head-right">
         <button type="button" id="btn-copy-mcq-link" class="btn btn-secondary btn-sm" title="Copy direct shareable link">Copy Link</button>
         <div class="modal-head-actions">
-          <button type="button" id="btn-toggle-mcq-mode" class="btn btn-secondary btn-sm">Mode: Interactive Quiz</button>
+          <button type="button" id="btn-toggle-mcq-mode" class="btn btn-secondary btn-sm" aria-pressed="false">Mode: Interactive Quiz</button>
           <button type="button" id="btn-reset-mcq-quiz" class="btn btn-secondary btn-sm">
             Reset Score
           </button>
-          <div class="reader-scale-group" title="Adjust Reading Font Size">
-            <button type="button" class="reader-scale-btn" data-scale="0.75">A--</button>
-            <button type="button" class="reader-scale-btn" data-scale="0.9">A-</button>
-            <button type="button" class="reader-scale-btn active" data-scale="1">A</button>
-            <button type="button" class="reader-scale-btn" data-scale="1.15">A+</button>
-            <button type="button" class="reader-scale-btn" data-scale="1.3">A++</button>
+          <div class="reader-scale-group" role="group" aria-label="Reading font size" title="Adjust Reading Font Size">
+            <button type="button" class="reader-scale-btn" data-scale="0.75" aria-pressed="false" aria-label="Font size extra small">A--</button>
+            <button type="button" class="reader-scale-btn" data-scale="0.9" aria-pressed="false" aria-label="Font size small">A-</button>
+            <button type="button" class="reader-scale-btn active" data-scale="1" aria-pressed="true" aria-label="Font size default">A</button>
+            <button type="button" class="reader-scale-btn" data-scale="1.15" aria-pressed="false" aria-label="Font size large">A+</button>
+            <button type="button" class="reader-scale-btn" data-scale="1.3" aria-pressed="false" aria-label="Font size extra large">A++</button>
           </div>
           <button type="button" class="btn btn-primary btn-sm" data-cycle-density="" title="Shrink or expand question card size">Cards: Compact</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-theme-sync="">Theme</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-theme-sync="" aria-label="Switch Light / Dark Theme" aria-pressed="false">Theme</button>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm reader-collapse-btn" data-toggle-reader-controls="" aria-expanded="false" title="Show reader controls (fonts, theme, MCQ mode)">⌄</button>
+        <button type="button" class="btn btn-secondary btn-sm reader-collapse-btn" data-toggle-reader-controls="" aria-expanded="false" aria-label="Show reader controls" title="Show reader controls (fonts, theme, MCQ mode)">⌄</button>
         </div>
       </div>
 
@@ -379,6 +379,6 @@ Explanation: In FCFS, short CPU bursts wait behind one long CPU-bound process.">
   <!-- Non-Blocking Toast Banner -->
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
 
-  <script src="app.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -19,7 +19,10 @@ Works with **zero frameworks, zero `npm install`, and zero backend**—host it d
 study-hub/
 ├── index.html          # Semantic markup and layout
 ├── styles.css          # Design tokens, light/dark themes, responsive readers
-├── app.js              # App logic, AI text parser, readers, ZIP exporter
+├── js/                 # Native ES modules (state, storage, parsers, readers, exporter)
+├── tests/              # Zero-dependency Node parser unit tests
+├── .github/workflows/  # CI workflow (JSON validation + parser tests)
+├── package.json        # Minimal manifest for `npm test` (zero dependencies)
 ├── data.json           # Your study content (empty by default)
 ├── sample-data.json    # Generic 1-subject demo dataset
 └── images/             # Attached diagrams/figures
@@ -49,6 +52,16 @@ Open `http://localhost:8000` in your browser. Click **+ Upload Content** to past
 3. Under **Build and deployment**, select **Deploy from a branch** → `main` / `/ (root)`.
 
 Your site will automatically launch in locked, read-only public mode for visitors.
+
+## Public vs. Creator Mode (Security Note)
+
+Hostname-based mode detection in `js/env-detect.js` (hiding edit controls outside `localhost` / `127.0.0.1`) is a **UX convenience only, not an access-control boundary**. Because this is a static client-side app with no backend, anyone can inspect or modify the JavaScript in their browser, and **nothing in `data.json` (or `images/`) should be treated as private**—it ships in the public repository and is served directly to every visitor.
+
+## Running Tests
+
+```bash
+npm test   # runs: node --test (requires Node 18+, no npm install needed)
+```
 
 ## License
 

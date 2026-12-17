@@ -17,17 +17,17 @@
       --primary-soft: #eff6ff;
       --primary-border: #bfdbfe;
 
-      --imp: #d97706;
-      --imp-hover: #b45309;
+      --imp: #a14b07;
+      --imp-hover: #853d06;
       --imp-soft: #fffbeb;
       --imp-border: #fde68a;
 
-      --mcq: #059669;
-      --mcq-hover: #047857;
+      --mcq: #047857;
+      --mcq-hover: #065f46;
       --mcq-soft: #ecfdf5;
       --mcq-border: #a7f3d0;
 
-      --danger: #dc2626;
+      --danger: #b91c1c;
       --danger-bg: #dc2626;
       --danger-soft: #fef2f2;
       --danger-border: #fecaca;
@@ -326,10 +326,11 @@
     }
 
     .search-input:focus {
-      outline: none;
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
       background: var(--surface);
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      box-shadow: 0 0 0 4px var(--primary-soft);
     }
 
     .search-clear-btn {
@@ -1691,10 +1692,11 @@
     }
 
     .form-control:focus {
-      outline: none;
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
       border-color: var(--primary);
       background: var(--surface);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      box-shadow: 0 0 0 4px var(--primary-soft);
     }
 
     textarea.form-control {
