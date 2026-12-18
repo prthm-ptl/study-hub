@@ -9,3 +9,8 @@ desktop.ini
 # Local draft exports / backups
 *-backup-*.json
 *.zip
+
+# Node (defensive: package.json currently has zero dependencies, so
+# this directory shouldn't exist, but guard against future additions)
+node_modules/
+npm-debug.log*
